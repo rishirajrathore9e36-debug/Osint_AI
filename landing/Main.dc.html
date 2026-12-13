@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-OSINT: public-record research for beginners</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F5F7F9;color:#0F1B2D;font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+a{color:#0B6E6E}a:hover{color:#074B4B}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0B6E6E;outline-offset:2px;border-radius:6px}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary .plus{transform:rotate(45deg)}
+pre{margin:0}
+</style>
+</helmet>
+
+<div style="width:100%;box-sizing:border-box">
+
+<!-- NAV -->
+<header style="background:#FFFFFF;border-bottom:1px solid #DDE3EA">
+<div style="max-width:1120px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1B2D;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="#0B6E6E" stroke-width="2.5"/><circle cx="14" cy="14" r="4" fill="#0B6E6E"/></svg>
+AI-OSINT
+</a>
+<nav aria-label="Page sections" style="display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:500">
+<a href="#what" style="color:#27364B;text-decoration:none">What is OSINT?</a>
+<a href="#how" style="color:#27364B;text-decoration:none">How it works</a>
+<a href="#tabs" style="color:#27364B;text-decoration:none">What is what</a>
+<a href="#safety" style="color:#27364B;text-decoration:none">Safety</a>
+<a href="#faq" style="color:#27364B;text-decoration:none">Questions</a>
+</nav>
+<a href="#start" style="background:#0B6E6E;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:10px;min-height:22px">Get started</a>
+</div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section style="max-width:1120px;margin:0 auto;padding:72px 24px 56px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 440px;min-width:0">
+<p style="margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0B6E6E">For anyone, no experience needed</p>
+<h1 style="margin:0 0 20px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.02em">See what the public internet already says about a website.</h1>
+<p style="margin:0 0 32px;font-size:19px;color:#3A4A5F;max-width:540px">AI-OSINT collects public records about a website you own or are allowed to check, lines them up, and explains what they mean in plain language. It runs on your own computer.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#how" style="background:#0B6E6E;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;border-radius:10px">See how it works</a>
+<a href="#tabs" style="background:#FFFFFF;color:#0F1B2D;text-decoration:none;font-weight:600;font-size:16px;padding:13px 26px;border-radius:10px;border:1.5px solid #B8C3D0">What am I looking at?</a>
+</div>
+<ul style="margin:36px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#27364B;font-weight:500">
+<li style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reads public records only</li>
+<li style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Data stays on your computer</li>
+<li style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6E6E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You approve every extra step</li>
+</ul>
+</div>
+
+<!-- illustrative result card -->
+<div style="flex:1 1 380px;min-width:0">
+<figure style="margin:0;background:#FFFFFF;border:1px solid #DDE3EA;border-radius:16px;box-shadow:0 18px 40px -22px rgba(15,27,45,.35);overflow:hidden">
+<div style="padding:16px 22px;border-bottom:1px solid #E7ECF1;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px">example.com</div>
+<div style="font-size:12px;font-weight:600;color:#074B4B;background:#DDF1EF;padding:5px 10px;border-radius:20px">Research completed</div>
+</div>
+<div style="padding:8px 22px 6px">
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #EEF1F5">
+<div style="flex:none;width:10px;height:10px;border-radius:50%;background:#C27A00;margin-top:7px"></div>
+<div style="min-width:0"><div style="font-weight:600;font-size:15px">No email-spoofing policy found</div>
+<div style="font-size:14px;color:#3A4A5F;margin-top:2px">Anyone could send email that looks like it came from this domain. Worth fixing.</div>
+<div style="font-size:12px;color:#4A5A70;margin-top:6px">Based on evidence #1</div></div>
+</div>
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #EEF1F5">
+<div style="flex:none;width:10px;height:10px;border-radius:50%;background:#0B6E6E;margin-top:7px"></div>
+<div style="min-width:0"><div style="font-weight:600;font-size:15px">Names seen in public certificates</div>
+<div style="font-size:14px;color:#3A4A5F;margin-top:2px">Some website names under this domain appear in public logs. Check whether you recognise them.</div>
+<div style="font-size:12px;color:#4A5A70;margin-top:6px">Based on evidence #3</div></div>
+</div>
+<div style="display:flex;gap:14px;padding:14px 0">
+<div style="flex:none;width:10px;height:10px;border-radius:50%;background:#0B6E6E;margin-top:7px"></div>
+<div style="min-width:0"><div style="font-weight:600;font-size:15px">Registered through a known registrar</div>
+<div style="font-size:14px;color:#3A4A5F;margin-top:2px">Registration dates and expiry are listed on the Timeline.</div>
+<div style="font-size:12px;color:#4A5A70;margin-top:6px">Based on evidence #2</div></div>
+</div>
+</div>
+<figcaption style="padding:12px 22px;background:#F5F7F9;border-top:1px solid #E7ECF1;font-size:13px;color:#4A5A70">Illustration of the kind of result you get. Not real data.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- WHAT IS OSINT -->
+<section id="what" style="background:#FFFFFF;border-top:1px solid #DDE3EA;border-bottom:1px solid #DDE3EA">
+<div style="max-width:1120px;margin:0 auto;padding:72px 24px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em">New to this? Three words to know.</h2>
+<p style="margin:0 0 36px;font-size:18px;color:#3A4A5F;max-width:680px">The jargon sounds serious, but the ideas are simple.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div style="background:#F5F7F9;border-radius:14px;padding:26px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;margin-bottom:8px">OSINT</div>
+<p style="margin:0;font-size:16px;color:#27364B">Short for <b>open-source intelligence</b>. It means learning things from information that is already public, such as domain registrations or public lists of security certificates. Nothing secret.</p>
+</div>
+<div style="background:#F5F7F9;border-radius:14px;padding:26px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;margin-bottom:8px">Passive</div>
+<p style="margin:0;font-size:16px;color:#27364B">The tool only <b>reads</b> records other people already publish. It does not scan, log in, guess passwords or try to break anything. Looking, never touching.</p>
+</div>
+<div style="background:#F5F7F9;border-radius:14px;padding:26px">
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;margin-bottom:8px">Evidence</div>
+<p style="margin:0;font-size:16px;color:#27364B">Every finding points back to a <b>saved record</b>. Each record gets a fingerprint (a hash), so you can tell later if it was changed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="max-width:1120px;margin:0 auto;padding:80px 24px 40px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em">How it works, in four steps</h2>
+<p style="margin:0 0 40px;font-size:18px;color:#3A4A5F;max-width:680px">You stay in control the whole time. The tool never goes further than you allow.</p>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<li style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<div style="width:40px;height:40px;border-radius:50%;background:#0B6E6E;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">1</div>
+<h3 style="margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:20px">Name a website</h3>
+<p style="margin:0;font-size:15px;color:#3A4A5F">Type a domain like <b>example.com</b>, say why you are looking, and tick the box confirming it is yours or you are allowed to check it.</p>
+<p style="margin:auto 0 0;padding-top:8px;font-size:14px;color:#27364B"><b>You get:</b> a private workspace for that website.</p>
+</li>
+<li style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<div style="width:40px;height:40px;border-radius:50%;background:#0B6E6E;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">2</div>
+<h3 style="margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:20px">Press “Run passive research”</h3>
+<p style="margin:0;font-size:15px;color:#3A4A5F">One click asks four public sources what they know. If one is down, it tells you which and carries on with the rest.</p>
+<p style="margin:auto 0 0;padding-top:8px;font-size:14px;color:#27364B"><b>You get:</b> saved, fingerprinted records.</p>
+</li>
+<li style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<div style="width:40px;height:40px;border-radius:50%;background:#0B6E6E;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">3</div>
+<h3 style="margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:20px">Read what it found</h3>
+<p style="margin:0;font-size:15px;color:#3A4A5F">Start on <b>Observations</b> for the plain-language summary. Open the Graph or Timeline when you want the bigger picture.</p>
+<p style="margin:auto 0 0;padding-top:8px;font-size:14px;color:#27364B"><b>You get:</b> findings, each citing its evidence.</p>
+</li>
+<li style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<div style="width:40px;height:40px;border-radius:50%;background:#0B6E6E;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">4</div>
+<h3 style="margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:20px">Dig deeper, then save it</h3>
+<p style="margin:0;font-size:15px;color:#3A4A5F">Approve follow-up checks if you want more. When you are done, download a report or a full backup.</p>
+<p style="margin:auto 0 0;padding-top:8px;font-size:14px;color:#27364B"><b>You get:</b> a report you can print or share.</p>
+</li>
+</ol>
+</section>
+
+<!-- SOURCES -->
+<section style="max-width:1120px;margin:0 auto;padding:40px 24px 80px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,3vw,32px);letter-spacing:-.01em">Where the information comes from</h2>
+<p style="margin:0 0 28px;font-size:17px;color:#3A4A5F;max-width:700px">Four public sources, in plain words. All of them are records the internet already publishes.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div style="border-left:4px solid #0B6E6E;background:#FFFFFF;border-radius:0 12px 12px 0;padding:20px 22px;border-top:1px solid #DDE3EA;border-right:1px solid #DDE3EA;border-bottom:1px solid #DDE3EA">
+<div style="font-weight:600;font-size:17px">DNS</div>
+<div style="font-size:14px;color:#4A5A70;margin-bottom:6px">The internet’s address book</div>
+<p style="margin:0;font-size:15px;color:#27364B">Where the site lives, which servers run its email, and which security rules it publishes.</p>
+</div>
+<div style="border-left:4px solid #0B6E6E;background:#FFFFFF;border-radius:0 12px 12px 0;padding:20px 22px;border-top:1px solid #DDE3EA;border-right:1px solid #DDE3EA;border-bottom:1px solid #DDE3EA">
+<div style="font-weight:600;font-size:17px">Registration (RDAP)</div>
+<div style="font-size:14px;color:#4A5A70;margin-bottom:6px">The domain’s birth certificate</div>
+<p style="margin:0;font-size:15px;color:#27364B">When it was registered, when it expires, and which company registered it. Personal contact details are never saved.</p>
+</div>
+<div style="border-left:4px solid #0B6E6E;background:#FFFFFF;border-radius:0 12px 12px 0;padding:20px 22px;border-top:1px solid #DDE3EA;border-right:1px solid #DDE3EA;border-bottom:1px solid #DDE3EA">
+<div style="font-weight:600;font-size:17px">Certificate logs</div>
+<div style="font-size:14px;color:#4A5A70;margin-bottom:6px">Public lists of security certificates</div>
+<p style="margin:0;font-size:15px;color:#27364B">They reveal website names that exist, or once existed, under the domain. Useful for spotting forgotten sites.</p>
+</div>
+<div style="border-left:4px solid #0B6E6E;background:#FFFFFF;border-radius:0 12px 12px 0;padding:20px 22px;border-top:1px solid #DDE3EA;border-right:1px solid #DDE3EA;border-bottom:1px solid #DDE3EA">
+<div style="font-weight:600;font-size:17px">Internet Archive</div>
+<div style="font-size:14px;color:#4A5A70;margin-bottom:6px">Snapshots over the years</div>
+<p style="margin:0;font-size:15px;color:#27364B">Shows how long the site has been around and which other names it used.</p>
+</div>
+</div>
+<p style="margin:20px 0 0;font-size:15px;color:#3A4A5F;background:#FFF6DD;border:1px solid #F0D9A0;border-radius:10px;padding:14px 18px;max-width:760px"><b>One optional extra:</b> a small check of the website itself (its robots.txt, security.txt and home page headers). Because it contacts the site’s own server, it is never part of the one-click run. You approve it separately, every time.</p>
+</section>
+
+<!-- WHAT IS WHAT: interactive tab explorer -->
+<section id="tabs" style="background:#FFFFFF;border-top:1px solid #DDE3EA;border-bottom:1px solid #DDE3EA">
+<div style="max-width:1120px;margin:0 auto;padding:80px 24px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em">What is what in the workbench</h2>
+<p style="margin:0 0 36px;font-size:18px;color:#3A4A5F;max-width:700px">The workbench has nine tabs. Pick one below to see what it is for and when to use it.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div role="group" aria-label="Workbench tabs" style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="9">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="text-align:left;cursor:pointer;min-height:46px;padding:10px 16px;border-radius:10px;font-size:16px;font-weight:600;border:1.5px solid {{t.bd}};background:{{t.bg}};color:{{t.fg}}">{{t.label}}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="flex:2 1 440px;min-width:0;background:#F5F7F9;border:1px solid #DDE3EA;border-radius:16px;padding:32px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#0B6E6E;margin-bottom:6px">{{cur.kicker}}</div>
+<h3 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em">{{cur.label}}</h3>
+<p style="margin:0 0 20px;font-size:18px;color:#1F2D42">{{cur.what}}</p>
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:16px 20px;margin-bottom:12px">
+<div style="font-size:13px;font-weight:600;color:#4A5A70;margin-bottom:4px">Look here when…</div>
+<div style="font-size:16px;color:#1F2D42">{{cur.when}}</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:16px 20px">
+<div style="font-size:13px;font-weight:600;color:#4A5A70;margin-bottom:4px">Good to know</div>
+<div style="font-size:16px;color:#1F2D42">{{cur.note}}</div>
+</div>
+</div>
+</div>
+
+<!-- confidence legend -->
+<h3 style="margin:64px 0 8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em">How sure is it? The five labels</h3>
+<p style="margin:0 0 24px;font-size:17px;color:#3A4A5F;max-width:700px">Every connection on the Graph carries one of these labels, so you always know how much weight to give it.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<div style="border:1px solid #DDE3EA;border-radius:12px;padding:18px;background:#FFFFFF">
+<span style="display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;background:#DDF3E6;color:#0B5B31">Verified</span>
+<p style="margin:10px 0 0;font-size:15px;color:#27364B">Seen directly in a public record.</p></div>
+<div style="border:1px solid #DDE3EA;border-radius:12px;padding:18px;background:#FFFFFF">
+<span style="display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;background:#DDF1EF;color:#074B4B">Corroborated</span>
+<p style="margin:10px 0 0;font-size:15px;color:#27364B">Two different sources agree.</p></div>
+<div style="border:1px solid #DDE3EA;border-radius:12px;padding:18px;background:#FFFFFF">
+<span style="display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;background:#FFF0CC;color:#7A4E00">Unverified</span>
+<p style="margin:10px 0 0;font-size:15px;color:#27364B">One indirect source says so. Not confirmed yet.</p></div>
+<div style="border:1px solid #DDE3EA;border-radius:12px;padding:18px;background:#FFFFFF">
+<span style="display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;background:#FBE3E3;color:#9B2222">Contradicted</span>
+<p style="margin:10px 0 0;font-size:15px;color:#27364B">Sources disagree. Both versions are shown; none is picked for you.</p></div>
+<div style="border:1px solid #DDE3EA;border-radius:12px;padding:18px;background:#FFFFFF">
+<span style="display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;background:#ECE6FA;color:#53389C">Hypothesis</span>
+<p style="margin:10px 0 0;font-size:15px;color:#27364B">A guess worth checking, for example two sites sharing an address (many sites share hosting).</p></div>
+</div>
+</div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety" style="background:#0F1B2D;color:#FFFFFF">
+<div style="max-width:1120px;margin:0 auto;padding:80px 24px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em">Built to stay on the right side of the line</h2>
+<p style="margin:0 0 40px;font-size:18px;color:#C9D3E0;max-width:700px">OSINT is only useful if it is used responsibly. These limits are built into the tool, not just promises.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+<div style="background:#16263D;border:1px solid #2A3E5A;border-radius:16px;padding:30px">
+<h3 style="margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:22px">What it does</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;color:#E4EAF2">
+<li>Reads public records about a domain</li>
+<li>Saves each one with a fingerprint so changes can be detected</li>
+<li>Asks you before every extra step, and logs your approvals</li>
+<li>Keeps everything in one local file you can back up and restore</li>
+<li>Stops at limits you set (depth, number of checks, time)</li>
+</ul>
+</div>
+<div style="background:#16263D;border:1px solid #2A3E5A;border-radius:16px;padding:30px">
+<h3 style="margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-size:22px">What it never does</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;color:#E4EAF2">
+<li>Scan ports, attack, or try to get into anything</li>
+<li>Log in or guess passwords</li>
+<li>Look people up or build profiles of individuals</li>
+<li>Send your evidence to a cloud AI unless you tick consent each time</li>
+<li>Contact the website’s own server without separate approval</li>
+</ul>
+</div>
+</div>
+<p style="margin:32px 0 0;font-size:16px;color:#C9D3E0;max-width:760px"><b style="color:#FFFFFF">About the AI helper:</b> it is optional. You can run it on a model on your own computer so nothing leaves it, or use a cloud model with a consent tick every time. Either way its answers are labelled unverified and every claim must cite a saved record.</p>
+</div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<section style="max-width:1120px;margin:0 auto;padding:72px 24px 24px">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,3vw,32px);letter-spacing:-.01em">Good to know before you start</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px">
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:22px"><b>Findings are leads, not proof.</b><p style="margin:6px 0 0;font-size:15px;color:#3A4A5F">Check the cited record before you rely on a conclusion.</p></div>
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:22px"><b>A shared name or address is not an owner.</b><p style="margin:6px 0 0;font-size:15px;color:#3A4A5F">Two websites on the same server may have nothing to do with each other.</p></div>
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:22px"><b>Public records can be old or wrong.</b><p style="margin:6px 0 0;font-size:15px;color:#3A4A5F">If a source is down, the tool says so instead of hiding the gap.</p></div>
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:22px"><b>The tick box is your promise.</b><p style="margin:6px 0 0;font-size:15px;color:#3A4A5F">The app cannot check that you are authorised. Only research websites you own or may assess.</p></div>
+</div>
+</section>
+
+<!-- GET STARTED -->
+<section id="start" style="max-width:1120px;margin:0 auto;padding:64px 24px 80px">
+<div style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:20px;padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 320px;min-width:0">
+<h2 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.015em">Get started</h2>
+<p style="margin:0 0 16px;font-size:17px;color:#3A4A5F">You need Python installed. Then open a terminal in the project folder and run the three commands on the right.</p>
+<ol style="margin:0;padding-left:22px;font-size:16px;color:#1F2D42;display:flex;flex-direction:column;gap:8px">
+<li>Run the commands.</li>
+<li>Open <b>http://127.0.0.1:8765</b> in your browser.</li>
+<li>Create your first investigation.</li>
+</ol>
+<p style="margin:18px 0 0;font-size:14px;color:#4A5A70">On Windows, the README has the equivalent commands. Stop the app any time with Ctrl+C.</p>
+</div>
+<div style="flex:1.2 1 360px;min-width:0">
+<div style="background:#0F1B2D;border-radius:14px;padding:22px;overflow-x:auto">
+<pre style="color:#E4EAF2;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.7">python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8765</pre>
+</div>
+<p style="margin:14px 0 0;font-size:14px;color:#4A5A70">Keep it on 127.0.0.1. The app has no login, so it should only ever be reachable from your own computer.</p>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width:820px;margin:0 auto;padding:0 24px 88px">
+<h2 style="margin:0 0 28px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em">Questions people ask</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<details style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:0 22px">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px">Do I need to know anything about OSINT or security?<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0B6E6E;transition:transform .15s">+</span></summary>
+<p style="margin:0 0 18px;font-size:16px;color:#3A4A5F">No. Start on the Observations tab: it explains each finding in plain language and links to the record behind it. The other tabs are there when you are curious.</p>
+</details>
+<details style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:0 22px">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px">Is it okay to look up any website?<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0B6E6E;transition:transform .15s">+</span></summary>
+<p style="margin:0 0 18px;font-size:16px;color:#3A4A5F">Use it for websites you own or are authorised to assess. The records it reads are public, but you are responsible for how you use what you learn. Laws differ by country, so if you are unsure, ask the site’s owner first.</p>
+</details>
+<details style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:0 22px">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px">Does my data get sent anywhere?<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0B6E6E;transition:transform .15s">+</span></summary>
+<p style="margin:0 0 18px;font-size:16px;color:#3A4A5F">Your investigations are stored in a file on your computer. The tool asks public sources about the domain you name. Evidence is only sent to a cloud AI if you choose that option and tick consent each time; with a local model, it never leaves your computer.</p>
+</details>
+<details style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:0 22px">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px">Can I use it to research a person?<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0B6E6E;transition:transform .15s">+</span></summary>
+<p style="margin:0 0 18px;font-size:16px;color:#3A4A5F">No. It accepts only domain names. It does not save personal contact details from registration records, and the Entities tab lists organisations and websites, never individuals.</p>
+</details>
+<details style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:0 22px">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px">What if a source fails or the results look strange?<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0B6E6E;transition:transform .15s">+</span></summary>
+<p style="margin:0 0 18px;font-size:16px;color:#3A4A5F">Open the Runs tab: it shows which source failed and why, and the rest still work. You can run again later. If two sources disagree, the Observations tab shows both versions so you can decide.</p>
+</details>
+<details style="background:#FFFFFF;border:1px solid #DDE3EA;border-radius:12px;padding:0 22px">
+<summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px">How do I share my results?<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;line-height:1;color:#0B6E6E;transition:transform .15s">+</span></summary>
+<p style="margin:0 0 18px;font-size:16px;color:#3A4A5F">Download a JSON or Markdown report, or open the printable page and use your browser’s Print, then Save as PDF. The Backup button saves everything so you can restore it later.</p>
+</details>
+</div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid #DDE3EA;background:#FFFFFF">
+<div style="max-width:1120px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;font-size:14px;color:#4A5A70">
+<div><b style="color:#0F1B2D">AI-OSINT</b> · local investigation workbench</div>
+<div>For authorised, passive research on domains only. Runs on your computer.</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":6200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'findings' };
+  }
+  renderVals() {
+    const all = [
+      { id: 'findings', label: 'Observations', kicker: 'Start here',
+        what: 'A short list of plain-language findings about the website, each marked with how much attention it deserves and the evidence it is based on.',
+        when: 'you want the quick answer: what stands out about this website?',
+        note: 'Every finding names the saved record it came from, so you can check it yourself.' },
+      { id: 'plan', label: 'Plan', kicker: 'Go further, on your terms',
+        what: 'Suggested follow-up checks, such as looking up a website name that turned up in a certificate. Nothing runs until you approve it.',
+        when: 'you want to dig deeper than the first one-click run.',
+        note: 'You set limits for depth, number of checks and time. Anything outside the website you named needs a separate, logged approval.' },
+      { id: 'graph', label: 'Graph', kicker: 'The big picture',
+        what: 'A map of how the website’s names, addresses, mail servers and name servers connect. Every line carries one of the five confidence labels.',
+        when: 'you want to see how things relate, or spot something that does not belong.',
+        note: 'Click any dot to see the records behind it. Shared addresses are only ever shown as a hypothesis.' },
+      { id: 'timeline', label: 'Timeline', kicker: 'Things in date order',
+        what: 'Registration and expiry dates, when certificates were issued or run out, and when you collected each record.',
+        when: 'you want to know how old something is, or whether something is about to expire.',
+        note: 'If two sources give different dates, the tool shows the conflict instead of choosing one.' },
+      { id: 'evidence', label: 'Evidence', kicker: 'The raw records',
+        what: 'Every record that was saved, exactly as received, with its fingerprint and where it came from.',
+        when: 'you want to check a finding against the original, or prove what was collected and when.',
+        note: '“Verify integrity” re-checks every fingerprint and the chain linking them, so edits made outside the app are detected.' },
+      { id: 'runs', label: 'Runs', kicker: 'What happened',
+        what: 'A log of each collection attempt, including sources that failed and the reason.',
+        when: 'a result looks incomplete and you want to know why.',
+        note: 'A failed source is never counted as evidence. You can simply run again later.' },
+      { id: 'ai', label: 'AI', kicker: 'Optional helper',
+        what: 'A model reads the saved evidence and writes a short analysis. Every claim must cite evidence records; claims that cite nothing are thrown away and counted.',
+        when: 'you want a written summary or suggestions for next checks.',
+        note: 'Labelled unverified, and marked stale if the evidence changes. A local model keeps everything on your computer; a cloud model needs your consent each time. You can cancel a running request.' },
+      { id: 'entities', label: 'Entities', kicker: 'Who else is involved',
+        what: 'Organisations and other websites linked to your target, such as its email provider or registrar. They arrive as candidates that you confirm or reject.',
+        when: 'you want a list of the outside services the website relies on.',
+        note: 'Only confirmed items appear in reports. People are never listed, and mailbox addresses are never stored.' },
+      { id: 'audit', label: 'Audit', kicker: 'A diary of actions',
+        what: 'A log of what was done and approved: runs, approvals, AI requests, backups and restores.',
+        when: 'you need to show what was done, and who agreed to it.',
+        note: 'It records actions only, never the evidence itself, and it survives deleting an investigation.' }
+    ];
+    const cur = all.find((t) => t.id === this.state.tab) || all[0];
+    const tabs = all.map((t) => {
+      const on = t.id === this.state.tab;
+      return {
+        label: t.label,
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#0B6E6E' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#1F2D42',
+        bd: on ? '#0B6E6E' : '#B8C3D0',
+        pick: () => this.setState({ tab: t.id })
+      };
+    });
+    return { tabs, cur };
+  }
+}
+</script>
+</body>
+</html>

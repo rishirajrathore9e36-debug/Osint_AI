@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-OSINT — Local Workbench</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">◉ <span>AI-OSINT</span> / LOCAL WORKBENCH</div>
+  <div class="local">● LOCAL STORAGE</div>
+</header>
+<main>
+  <div class="top">
+    <div>
+      <h1>Investigation workspace</h1>
+      <p>Passive, public-source research for domains, individuals, and products with locally stored, hash-chained evidence.</p>
+    </div>
+    <div class="actions"><button class="secondary" data-action="guide" title="What is this tool and how do I use it?">? Guide</button><a class="btnlink" href="/api/backup" download>↓ Backup database</a><button class="secondary" data-action="encbackup" title="Download a backup encrypted with a passphrase of your choice">↓ Encrypted backup…</button><button class="secondary" data-action="restore" title="Replace all data with a backup made by this app">↑ Restore backup…</button><input type="file" id="restoreFile" aria-label="Choose a backup file to restore" tabindex="-1" accept=".sqlite3,.db,.vault,application/octet-stream" hidden><button class="secondary" data-action="lock" title="Encrypt all data with a passphrase">🔒 Lock…</button><button class="secondary" data-action="refresh">↻ Refresh</button></div>
+  </div>
+  <section class="panel quickbar" aria-label="Quick public-data investigation">
+    <div class="quickbar-head">
+      <strong>Quick public-data investigation</strong>
+      <span class="hint">Search an individual or product across social media platforms (professional &amp; social), Wikipedia, Wikidata, GitHub, Hacker News, GLEIF, Internet Archive, Crossref, PubMed, PyPI &amp; npm.</span>
+    </div>
+    <div class="quickbar-row">
+      <select id="quickType" aria-label="Target category">
+        <option value="person">👤 Individual / Person</option>
+        <option value="product">📦 Product / Company</option>
+      </select>
+      <input id="quickTarget" type="search" placeholder="Enter a person or product name (e.g. Linus Torvalds, FastAPI)…" aria-label="Individual or product name" autocomplete="off">
+      <button type="button" id="quickStartBtn">▶ Start investigation</button>
+    </div>
+    <div id="quickMsg" role="alert"></div>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <h2>＋ New investigation</h2>
+      <form id="createForm">
+        <div class="field"><label for="title">Investigation title</label>
+          <input id="title" required minlength="2" maxlength="120" placeholder="Example: Acme domain review"></div>
+        <div class="field"><label>What are you investigating?</label>
+          <div class="target-type-selector">
+            <label class="type-option active" data-ttype="domain"><input type="radio" name="targetType" value="domain" checked> <span class="type-icon">🌐</span> <span>Domain / Website</span></label>
+            <label class="type-option" data-ttype="person"><input type="radio" name="targetType" value="person"> <span class="type-icon">👤</span> <span>Individual / Person</span></label>
+            <label class="type-option" data-ttype="product"><input type="radio" name="targetType" value="product"> <span class="type-icon">📦</span> <span>Product / Company</span></label>
+          </div>
+        </div>
+        <div class="field" id="targetField"><label for="target" id="targetLabel">Domain or website</label>
+          <input id="target" required placeholder="example.com" autocomplete="off" spellcheck="false" aria-describedby="targetHint"><div class="hint" id="targetHint">Just the website name, like example.com. Not a person, not an IP address.</div></div>
+        <div class="field"><label for="purpose">Research objective</label>
+          <textarea id="purpose" required minlength="5" maxlength="500" placeholder="Why are you researching this and what do you want to understand?"></textarea></div>
+        <label class="check"><input id="auth" type="checkbox" required><span id="authLabel">I own this domain/asset or have authority to conduct this passive research.</span></label>
+        <button type="submit" class="block">Create investigation</button>
+        <div class="notice" id="formNotice">Domain targets only. No port scanning, exploitation, account access or private-person profiling.</div>
+      </form>
+      <div id="message" role="alert"></div>
+      <div id="notice" role="status"></div>
+      <div id="vault" hidden role="dialog" aria-modal="true" aria-labelledby="vaultTitle"><form id="vaultForm" autocomplete="off">
+        <h2 id="vaultTitle"></h2><p id="vaultText" class="hint"></p>
+        <label>Passphrase<input type="password" id="vpass" autocomplete="off" required></label>
+        <label id="vconfirmRow">Type it again<input type="password" id="vconfirm" autocomplete="off"></label>
+        <label id="vcopyRow" class="check"><input type="checkbox" id="vcopy"> Also delete the plain safety copies from earlier restores</label>
+        <div id="vmsg" role="alert"></div>
+        <div class="row"><button type="submit" id="vgo">Continue</button><button type="button" class="secondary" id="vcancel">Cancel</button></div>
+      </form></div>
+      <hr>
+      <h2>Investigations</h2>
+      <div id="investigations" class="list"><div class="empty">Loading…</div></div>
+    </section>
+    <section class="panel">
+      <div id="detail"><div class="empty">Select an investigation or create a new one to begin.</div></div>
+    </section>
+  </div>
+</main>
+<button type="button" id="chatFab" class="chat-fab" aria-expanded="false" aria-controls="chatPanel" title="Open AI Assistant">💬 AI Assistant</button>
+<section id="chatPanel" class="chat-panel" hidden aria-label="AI Assistant">
+  <div class="chat-head">
+    <div><strong>✦ AI Assistant</strong><div id="chatContext" class="hint">General Workbench Help</div></div>
+    <div class="actions">
+      <button type="button" class="secondary small" id="chatClear" title="Clear chat history">Clear</button>
+      <button type="button" class="secondary small" id="chatClose" aria-label="Close AI Assistant">✕</button>
+    </div>
+  </div>
+  <div id="chatConsentWrap" class="chat-consent-wrap" hidden>
+    <label class="check chat-consent"><input type="checkbox" id="chatConsent"><span id="chatConsentLabel">Allow sending investigation context to the configured AI provider.</span></label>
+  </div>
+  <div id="chatLog" class="chat-log" role="log" aria-live="polite"></div>
+  <div class="chat-prompts">
+    <button type="button" class="secondary small" data-chat-prompt="Summarize this investigation">Summarize</button>
+    <button type="button" class="secondary small" data-chat-prompt="What social media links were found?">Social links</button>
+    <button type="button" class="secondary small" data-chat-prompt="What should I check next?">Next steps</button>
+    <button type="button" class="secondary small" data-chat-prompt="How do I use this workbench?">How to use</button>
+  </div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="Ask about findings, social links, or how to use the app…" aria-label="Message to AI Assistant" autocomplete="off">
+    <button type="button" id="chatSend">Send</button>
+  </div>
+</section>
+<script src="/static/app.js"></script>
+</body>
+</html>
